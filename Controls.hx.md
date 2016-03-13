@@ -15,38 +15,50 @@ And those ID's are auto-translated to keyboard keys as well.
 
 ### How to use
 
+First thing you should do is initiate the static class by calling `init()`. This is mostly for initializing the gamepad if present.
+
+You can check a simple press by calling one of:
 ```
-// Check if a button is pressed by calling either:
     Controls.pressed( ID );
     Controls.justPressed( ID );
     Controls.justReleased( ID );
 ```
 
 The ID of the button to check is one of:
-* Controls.X
-* Controls.Y
-* Controls.A
-* Controls.B
-* Controls.START
-* Controls.SELECT
-* Controls.LB
-* Controls.RB
-* Controls.UP, DOWN, LEFT, RIGHT
+```
+Controls.[X, Y, A, B, START, SELECT, LB, RB, UP, DOWN, LEFT, RIGHT ];
+```
 
-#### Keyboard Controls
-
-The default keyboard controls are:
-* __[J] [K] [L] [I]__ for the A,B,X,Y face buttons
-* __[WASD] or [ARROWS]__ for the direction
-* __[SHIFT] [CONTROL]__ for the LB, RB
-* __[SPACE] [ENTER]__ for Select and Start
-
-_Example:_
-
-The following code:
+_Example, this will check for the A button:
 
 ```
 Controls.pressed ( Controls.A ); 
 ```
 
-Will check the gamepad __[A]__ button, it will also check the associated aeyboard key for that button, which is the __[K]__ keyboard button.
+#### Keyboard Controls
+The default keyboard controls are automatically mapped.
+* __[J] [K] [L] [I]__ for the A,B,X,Y face buttons
+* __[WASD] or [ARROWS]__ for the direction
+* __[SHIFT] [CONTROL]__ for the LB, RB
+* __[SPACE] [ENTER]__ for Select and Start
+
+_eg_ When you check for __Controls.A__ button, the keyboard __[K]__ button is automatically checked also.
+
+
+#### CURSOR CONTROL
+
+Sometimes you want to have a repeat delay on the input, meaning that if you keep pressing a direction. It will fire once, then wait for a bit, then will start firing at intervals. Just how the cursor would do when you are writing on the keyboard.
+
+__Getting cursor input is a bit different__
+
+On your `update()` function use this:
+
+```
+switch(Controls.CURSOR_DIR()) {
+    case Controls.UP:    // ...
+    case Controls.DOWN:  // ...
+    case Controls.LEFT:  // ...
+    case Controls.RIGHT: // ...
+}
+
+```
