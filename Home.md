@@ -5,7 +5,7 @@
 
 Some basics:
 
-* Controls.hx
+* [Controls.hx](https://github.com/meishijie/djFlixel/wiki/Controls.hx)
 * SAVE.hx
 * SND.hx
 
